@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 716" width="960" height="716" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How open-interactive-avatar works</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .panel { fill: #f6f8fa; stroke-width: 1.5; }
+    .item { fill: #ffffff; stroke: #d0d7de; stroke-width: 1; }
+    .t { fill: #1f2328; }
+    .m { fill: #59636e; }
+    .a1 { stroke: #0969da; } .f1 { fill: #0969da; }
+    .a2 { stroke: #1a7f37; } .f2 { fill: #1a7f37; }
+    .a3 { stroke: #8250df; } .f3 { fill: #8250df; }
+    .line { stroke: #59636e; stroke-width: 1.5; fill: none; }
+    .head { fill: #59636e; }
+    .num { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; }
+      .item { fill: #0d1117; stroke: #30363d; }
+      .t { fill: #e6edf3; }
+      .m { fill: #9198a1; }
+      .a1 { stroke: #4493f8; } .f1 { fill: #4493f8; }
+      .a2 { stroke: #3fb950; } .f2 { fill: #3fb950; }
+      .a3 { stroke: #ab7df8; } .f3 { fill: #ab7df8; }
+      .line { stroke: #9198a1; }
+      .head { fill: #9198a1; }
+      .num { fill: #0d1117; }
+    }
+    text { font-size: 12px; }
+    .h1 { font-size: 20px; font-weight: 600; }
+    .h2 { font-size: 15px; font-weight: 600; }
+    .b { font-size: 13px; font-weight: 600; }
+    .s { font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="head"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="716" rx="14"/>
+  <text class="t h1" x="24" y="40">How it works</text>
+  <text class="m" x="24" y="62">The page talks only to the bridge on your computer. The bridge keeps your characters and runs the chat, listening and</text>
+  <text class="m" x="24" y="78">local voice; for a video call it rents a GPU on Modal, which makes the character's voice and moving face.</text>
+
+  <!-- Column 1: the browser -->
+  <rect class="panel a1" x="24" y="96" width="180" height="384" rx="10"/>
+  <text class="t h2" x="40" y="124">Your browser</text>
+  <text class="m" x="40" y="142">the page, frontend/</text>
+  <rect class="item" x="38" y="158" width="152" height="64" rx="6"/>
+  <text class="t b" x="50" y="180">Chats and calls</text>
+  <text class="m" x="50" y="198">text, voice call, video</text>
+  <text class="m" x="50" y="213">call; English or 中文</text>
+  <rect class="item" x="38" y="232" width="152" height="64" rx="6"/>
+  <text class="t b" x="50" y="254">Microphone</text>
+  <text class="m" x="50" y="272">hands-free: you just talk,</text>
+  <text class="m" x="50" y="287">and can interrupt</text>
+  <rect class="item" x="38" y="306" width="152" height="80" rx="6"/>
+  <text class="t b" x="50" y="328">Video and voice</text>
+  <text class="m" x="50" y="346">played on one clock,</text>
+  <text class="m" x="50" y="361">so the lips stay in</text>
+  <text class="m" x="50" y="376">sync with the voice</text>
+  <rect class="item" x="38" y="396" width="152" height="70" rx="6"/>
+  <text class="t b" x="50" y="418">History</text>
+  <text class="m" x="50" y="436">kept in this browser</text>
+  <text class="m" x="50" y="451">(localStorage)</text>
+
+  <!-- browser <-> bridge -->
+  <text class="m s" x="242" y="222" text-anchor="middle">HTTP and</text>
+  <text class="m s" x="242" y="236" text-anchor="middle">WebSockets</text>
+  <line class="line" x1="208" y1="246" x2="276" y2="246" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text class="m s" x="242" y="262" text-anchor="middle">messages,</text>
+  <text class="m s" x="242" y="276" text-anchor="middle">mic audio,</text>
+  <text class="m s" x="242" y="290" text-anchor="middle">video, voice</text>
+
+  <!-- Column 2: the bridge -->
+  <rect class="panel a2" x="280" y="96" width="320" height="384" rx="10"/>
+  <text class="t h2" x="296" y="124">The bridge, on your computer</text>
+  <text class="m" x="296" y="142">backend/, FastAPI on 127.0.0.1</text>
+  <rect class="item" x="294" y="158" width="292" height="52" rx="6"/>
+  <text class="t b" x="306" y="179">Characters</text>
+  <text class="m" x="306" y="197">personas.json and the private/ folder (git-ignored)</text>
+  <rect class="item" x="294" y="218" width="292" height="52" rx="6"/>
+  <text class="t b" x="306" y="239">Chat model</text>
+  <text class="m" x="306" y="257">Ollama locally, or any OpenAI-compatible API</text>
+  <rect class="item" x="294" y="278" width="292" height="52" rx="6"/>
+  <text class="t b" x="306" y="299">Listening</text>
+  <text class="m" x="306" y="317">Silero VAD finds speech, Whisper writes it down</text>
+  <rect class="item" x="294" y="338" width="292" height="52" rx="6"/>
+  <text class="t b" x="306" y="359">Sentence splitter</text>
+  <text class="m" x="306" y="377">a reply becomes lines, with *actions* taken out</text>
+  <rect class="item" x="294" y="398" width="292" height="68" rx="6"/>
+  <text class="t b" x="306" y="419">Voices</text>
+  <text class="m" x="306" y="437">Kokoro on the CPU for voice calls, or a voice</text>
+  <text class="m" x="306" y="452">cloned from a short clip, made on Modal</text>
+
+  <!-- bridge <-> Modal -->
+  <text class="m s" x="638" y="196" text-anchor="middle">Modal SDK</text>
+  <text class="m s" x="638" y="216" text-anchor="middle">photo, lines</text>
+  <line class="line" x1="604" y1="226" x2="672" y2="226" marker-end="url(#arr)"/>
+  <line class="line" x1="672" y1="252" x2="604" y2="252" marker-end="url(#arr)"/>
+  <text class="m s" x="638" y="270" text-anchor="middle">frames,</text>
+  <text class="m s" x="638" y="284" text-anchor="middle">voice</text>
+  <text class="m s" x="638" y="414" text-anchor="middle">lines</text>
+  <line class="line" x1="604" y1="424" x2="672" y2="424" marker-end="url(#arr)"/>
+  <line class="line" x1="672" y1="446" x2="604" y2="446" marker-end="url(#arr)"/>
+  <text class="m s" x="638" y="464" text-anchor="middle">audio</text>
+
+  <!-- Column 3: Modal -->
+  <rect class="panel a3" x="676" y="96" width="260" height="384" rx="10"/>
+  <text class="t h2" x="692" y="124">Modal: rented GPUs</text>
+  <text class="m" x="692" y="142">billed by the second while up</text>
+  <rect class="item a3" x="690" y="158" width="232" height="224" rx="8" style="fill:none"/>
+  <text class="t b" x="702" y="179">Video container</text>
+  <text class="m" x="702" y="196">H100 (or L40S), one per call</text>
+  <rect class="item" x="702" y="206" width="208" height="52" rx="6"/>
+  <text class="t b" x="714" y="226">FlashHead Pro</text>
+  <text class="m" x="714" y="244">photo + voice → talking face</text>
+  <rect class="item" x="702" y="264" width="208" height="52" rx="6"/>
+  <text class="t b" x="714" y="284">Chatterbox</text>
+  <text class="m" x="714" y="302">the cloned voice, streamed</text>
+  <rect class="item" x="702" y="322" width="208" height="52" rx="6"/>
+  <text class="t b" x="714" y="342">Qwen3.6 chat model</text>
+  <text class="m" x="714" y="360">vLLM, sharing the same GPU</text>
+  <rect class="item a3" x="690" y="392" width="232" height="74" rx="8" style="fill:none"/>
+  <text class="t b" x="702" y="413">Voice container, A10G</text>
+  <text class="m" x="702" y="431">Qwen3-TTS: a cloned voice for</text>
+  <text class="m" x="702" y="446">voice calls and Chinese lines</text>
+
+  <!-- One reply -->
+  <text class="t h2" x="24" y="520">One reply in a video call: about 4 s from Send to the first word</text>
+  <g>
+    <rect class="item" x="24" y="536" width="168" height="124" rx="8"/>
+    <circle class="f1" cx="44" cy="558" r="11"/><text class="num b" x="44" y="562.5" text-anchor="middle">1</text>
+    <text class="t b" x="62" y="563">You send</text>
+    <text class="m" x="36" y="588">type, or just talk:</text>
+    <text class="m" x="36" y="604">Whisper turns your</text>
+    <text class="m" x="36" y="620">speech into text</text>
+
+    <text class="m h2" x="201" y="603" text-anchor="middle">›</text>
+
+    <rect class="item" x="210" y="536" width="168" height="124" rx="8"/>
+    <circle class="f2" cx="230" cy="558" r="11"/><text class="num b" x="230" y="562.5" text-anchor="middle">2</text>
+    <text class="t b" x="248" y="563">The reply</text>
+    <text class="m" x="222" y="588">the chat model writes</text>
+    <text class="m" x="222" y="604">it in 0.5–1.3 s, in the</text>
+    <text class="m" x="222" y="620">character's role</text>
+
+    <text class="m h2" x="387" y="603" text-anchor="middle">›</text>
+
+    <rect class="item" x="396" y="536" width="168" height="124" rx="8"/>
+    <circle class="f3" cx="416" cy="558" r="11"/><text class="num b" x="416" y="562.5" text-anchor="middle">3</text>
+    <text class="t b" x="434" y="563">The voice</text>
+    <text class="m" x="408" y="588">each line is voiced in</text>
+    <text class="m" x="408" y="604">the character's voice,</text>
+    <text class="m" x="408" y="620">sent in pieces as it's</text>
+    <text class="m" x="408" y="636">made</text>
+
+    <text class="m h2" x="573" y="603" text-anchor="middle">›</text>
+
+    <rect class="item" x="582" y="536" width="168" height="124" rx="8"/>
+    <circle class="f3" cx="602" cy="558" r="11"/><text class="num b" x="602" y="562.5" text-anchor="middle">4</text>
+    <text class="t b" x="620" y="563">The face</text>
+    <text class="m" x="594" y="588">FlashHead moves the</text>
+    <text class="m" x="594" y="604">lips to the voice, on a</text>
+    <text class="m" x="594" y="620">video that never stops</text>
+    <text class="m" x="594" y="636">(blinks between replies)</text>
+
+    <text class="m h2" x="759" y="603" text-anchor="middle">›</text>
+
+    <rect class="item" x="768" y="536" width="168" height="124" rx="8"/>
+    <circle class="f1" cx="788" cy="558" r="11"/><text class="num b" x="788" y="562.5" text-anchor="middle">5</text>
+    <text class="t b" x="806" y="563">On your screen</text>
+    <text class="m" x="780" y="588">frames and voice come</text>
+    <text class="m" x="780" y="604">back via the bridge</text>
+    <text class="m" x="780" y="620">and play in sync</text>
+  </g>
+  <text class="m" x="24" y="692">The video container shuts down a minute after the page closes. A text chat or a voice call with a Kokoro voice needs no GPU rental.</text>
+</svg>

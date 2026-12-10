@@ -23,9 +23,12 @@ Four characters come with it, in `personas.example.json`:
 
   [![Video: asking the hotel front desk](demos/receptionist.jpg)](demos/receptionist.mp4)
 
-Each picture opens a recorded video call (an MP4 with sound, 1–2 minutes). Your side of each conversation is typed by the script, and nothing is cut: the pauses are the typing and the time to the first word of each reply.
+Each picture links to a recorded video call (an MP4 with sound, 1–2 minutes, 960×540). Your side of each conversation is typed by the script, and nothing is cut: the pauses are the typing and the time to the first word of each reply.
 
 They aren't real people. Their faces are AI-generated (Z-Image-Turbo, Apache 2.0), and their voices were designed from text descriptions (Qwen3-TTS's VoiceDesign model). The conversations in the demos are scripted in `demos/*.txt`, and `tools/record_demo.py` records them (see Using it).
+
+## How it works
+![How it works: the page in your browser talks to the bridge on your computer, which runs the chat, listening and local voices, and rents a GPU on Modal for the cloned voice and the talking face](docs/how-it-works.svg)
 
 ## Use cases
 - **Language speaking practice:** talk out loud with a patient partner who corrects you in passing.

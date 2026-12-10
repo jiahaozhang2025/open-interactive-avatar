@@ -5,27 +5,25 @@ A self-hosted interactive avatar: characters you text, voice-call and video-call
 The measurements below were made on a laptop with an 8 GB GPU (RTX 5060): the bridge, the local chat model and Whisper run there, and the cloned voices and the video run on Modal.
 
 ## Demos
-Four characters come with it, in `personas.example.json`:
+Four characters come with it, in `personas.example.json`. Each video is a recorded video call with sound, 1–2 minutes long. Your side of the conversation is typed by a script, and nothing is cut: the pauses are the typing and the time to the first word of each reply.
 
-- **A Mandarin tutor:** a speaking partner for learners of Chinese, who corrects you by saying your sentence back the right way.
+**A Mandarin tutor:** a speaking partner for learners of Chinese, who corrects you by saying your sentence back the right way.
 
-  [![Video: practising Chinese with the tutor](demos/tutor.jpg)](demos/tutor.mp4)
+https://github.com/user-attachments/assets/ffb1b07f-a4ff-405d-9176-969d31f1cdd9
 
-- **A mock interviewer:** a hiring manager who asks one question at a time, follows up on vague answers, and gives feedback when you ask for it.
+**A mock interviewer:** a hiring manager who asks one question at a time, follows up on vague answers, and gives feedback when you ask for it.
 
-  [![Video: a mock interview](demos/interviewer.jpg)](demos/interviewer.mp4)
+https://github.com/user-attachments/assets/7ed13eb1-4884-45bd-9eb2-53cf27e094c2
 
-- **A fantasy innkeeper:** a game NPC who rents rooms, serves stew and trades rumours about the road, and never steps out of the game.
+**A fantasy innkeeper:** a game NPC who rents rooms, serves stew and trades rumours about the road, and never steps out of the game.
 
-  [![Video: talking to the innkeeper](demos/innkeeper.jpg)](demos/innkeeper.mp4)
+https://github.com/user-attachments/assets/fe3220d3-d8e7-4339-932f-a04c800e1605
 
-- **A hotel front desk:** answers questions about rooms, breakfast, check-out and the airport shuttle from the hotel's facts only, and says it is an AI when asked.
+**A hotel front desk:** answers questions about rooms, breakfast, check-out and the airport shuttle from the hotel's facts only, and says it is an AI when asked.
 
-  [![Video: asking the hotel front desk](demos/receptionist.jpg)](demos/receptionist.mp4)
+https://github.com/user-attachments/assets/bf0b0787-a2e6-45c2-b2ac-56baea2be347
 
-Each picture links to a recorded video call (an MP4 with sound, 1–2 minutes, 960×540). Your side of each conversation is typed by the script, and nothing is cut: the pauses are the typing and the time to the first word of each reply.
-
-They aren't real people. Their faces are AI-generated (Z-Image-Turbo, Apache 2.0), and their voices were designed from text descriptions (Qwen3-TTS's VoiceDesign model). The conversations in the demos are scripted in `demos/*.txt`, and `tools/record_demo.py` records them (see Using it).
+They aren't real people. Their faces are AI-generated (Z-Image-Turbo, Apache 2.0), and their voices were designed from text descriptions (Qwen3-TTS's VoiceDesign model). The conversations are scripted in `demos/*.txt`, the videos are also in `demos/*.mp4`, and `tools/record_demo.py` records them (see Using it).
 
 ## How it works
 ![How it works: the page in your browser talks to the bridge on your computer, which runs the chat, listening and local voices, and rents a GPU on Modal for the cloned voice and the talking face](docs/how-it-works.svg)

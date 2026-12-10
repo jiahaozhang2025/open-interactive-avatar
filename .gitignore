@@ -1,0 +1,26 @@
+# Your own things live in your private folder, which git ignores (private/ in the repo by default; "private_dir" in
+# config.json, or OPEN_AVATAR_PRIVATE): personas.json, photos/, voices/, secrets/ (API keys). See the README.
+# tools/privacy_check.py, run by the pre-commit hook, stops anything personal that ends up in here anyway.
+/private/
+config.json
+secrets/
+/personas.json
+.env
+cache/
+*.wav
+# the demo characters' voices, designed from text descriptions (not of real people)
+!/assets/voices/*.wav
+*.mp3
+__pycache__/
+.venv/
+*.log
+*.bak
+
+# large local installs and experiments, not part of the app
+thirdparty/
+staging/
+samples/
+models/
+
+# Claude Code's local settings and preview servers
+.claude/

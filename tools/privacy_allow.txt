@@ -1,0 +1,8 @@
+# Files the privacy check lets through although they are media, models or over 2 MB: a path or glob per line, each
+# looked at first. Nothing personal goes here: your own photos and voices belong in your private folder.
+# The demo characters' faces and voices are not of real people: the faces are AI-made (Z-Image-Turbo, Apache 2.0), and the
+# voices were designed from text descriptions.
+assets/faces/*.jpg
+assets/voices/*.wav
+demos/*.mp4     # the demo video calls, recorded with tools/record_demo.py from the demo characters above
+demos/*.jpg     # their poster frames, for the README

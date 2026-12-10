@@ -1,0 +1,10 @@
+{
+  "model": "Tongyi-MAI/Z-Image-Turbo",
+  "style": "Photorealistic head-and-shoulders portrait, the person faces the camera directly and looks into the lens, head centred in the frame with space above the hair, shoulders and upper chest visible, mouth closed in a relaxed slight smile, eyes open, even soft studio light, sharp focus, plain softly blurred background, natural skin texture, 85mm photo.",
+  "faces": {
+    "tutor": "A Chinese woman in her early thirties, a language teacher, shoulder-length black hair, a cream knit cardigan over a white blouse, kind patient expression. Background: a bright study with bookshelves.",
+    "interviewer": "A Black man in his mid forties, a hiring manager, short greying hair and a trimmed beard, navy suit jacket over an open-collar light blue shirt, attentive composed expression. Background: a modern glass-walled office.",
+    "innkeeper": "A burly white man in his fifties, a medieval fantasy innkeeper, ruddy cheeks, a thick auburn beard with grey streaks, a linen shirt under a leather apron, cheerful expression. Background: a warm candle-lit wooden tavern.",
+    "receptionist": "A South Asian woman in her late twenties, a hotel front desk receptionist, dark hair in a neat low bun, a fitted charcoal blazer with a small name badge, welcoming professional expression. Background: an elegant hotel lobby."
+  }
+}

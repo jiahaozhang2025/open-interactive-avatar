@@ -1,0 +1,7 @@
+# persona: tutor
+# lang: zh
+# A learner practising Mandarin, with a few mistakes to correct.
+你好陈老师！我叫Alex，我是美国人，我学中文一年了。
+我昨天去了一家火锅店，我很喜欢吃辣，但是我太辣了。
+我们点了很多菜，有毛肚、土豆，还有... how do you say "duck intestines"?
+下个周末我想去看熊猫，你有什么建议吗？

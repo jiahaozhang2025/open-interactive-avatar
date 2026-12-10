@@ -1,0 +1,7 @@
+# persona: innkeeper
+# lang: en
+# A player walks into the tavern of a fantasy village.
+Evening! I'll take a bowl of stew, and a room for the night if you have one.
+Here's three silver, keep the change. Heard anything interesting on the road?
+The old watchtower? What happened out there?
+Tell Hilde I'll fetch her ore at first light.

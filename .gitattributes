@@ -1,0 +1,2 @@
+# the hook runs in Git's sh, which wants LF line endings
+tools/git-hooks/* text eol=lf

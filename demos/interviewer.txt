@@ -1,0 +1,7 @@
+# persona: interviewer
+# lang: en
+# A mock interview for a product manager role, ending with feedback.
+Hi Daniel, thanks for having me. I'm interviewing for a product manager role.
+Sure. Last year I led the redesign of our checkout flow. It went really well and the team was happy with it.
+I ran the user research with twelve customers and wrote the spec. After launch, completed checkouts went up 12 percent in two months.
+feedback

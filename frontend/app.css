@@ -1,0 +1,384 @@
+/* The page in WeChat's style: WeUI's greys and greens, the PC client's layout (icon rail, chat list, chat), and the
+   character's avatar docked on the right like a video call. Under 760px it becomes the phone layout, with the avatar
+   floating. */
+:root{
+  --brand:#07c160; --brand-press:#06ad56; --danger:#fa5151;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+
+  --rail:#2e2e2e; --rail-icon:#8a8a8a; --rail-icon-hover:#d4d4d4;
+  --list:#f7f7f7; --list-hover:#ececec; --list-active:#dedede; --search:#e8e8e8;
+  --chat:#f5f5f5; --composer:#f5f5f5; --m-bar:#f7f7f7;
+  --line:rgba(0,0,0,.08); --hover:rgba(0,0,0,.05);
+  --fg:#191919; --fg-2:rgba(0,0,0,.5); --fg-3:rgba(0,0,0,.3);
+  --bubble-me:#95ec69; --bubble-me-hover:#89d961; --bubble-me-fg:#191919;
+  --bubble-ai:#fff; --bubble-ai-hover:#f2f2f2; --bubble-ai-fg:#191919;
+  --sheet:#ededed; --cell:#fff; --raised:#fff; --switch-off:#e5e5e5;
+  --send-off:#e9e9e9;
+  --shadow:0 10px 40px rgba(0,0,0,.14);
+  --stage:#17181b;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --rail:#121212; --rail-icon:#6b6b6b; --rail-icon-hover:#c4c4c4;
+  --list:#1b1b1b; --list-hover:#232323; --list-active:#2d2d2d; --search:#2a2a2a;
+  --chat:#111; --composer:#141414; --m-bar:#1e1e1e;
+  --line:rgba(255,255,255,.07); --hover:rgba(255,255,255,.06);
+  --fg:rgba(255,255,255,.86); --fg-2:rgba(255,255,255,.5); --fg-3:rgba(255,255,255,.3);
+  --bubble-me:#3eb575; --bubble-me-hover:#38a86b; --bubble-me-fg:rgba(0,0,0,.9);
+  --bubble-ai:#2c2c2c; --bubble-ai-hover:#333; --bubble-ai-fg:rgba(255,255,255,.86);
+  --sheet:#111; --cell:#1e1e1e; --raised:#3a3a3a; --switch-off:#3a3a3a;
+  --send-off:#262626;
+  --shadow:0 10px 40px rgba(0,0,0,.6);
+  --stage:#0b0b0c;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --rail:#121212; --rail-icon:#6b6b6b; --rail-icon-hover:#c4c4c4;
+    --list:#1b1b1b; --list-hover:#232323; --list-active:#2d2d2d; --search:#2a2a2a;
+    --chat:#111; --composer:#141414; --m-bar:#1e1e1e;
+    --line:rgba(255,255,255,.07); --hover:rgba(255,255,255,.06);
+    --fg:rgba(255,255,255,.86); --fg-2:rgba(255,255,255,.5); --fg-3:rgba(255,255,255,.3);
+    --bubble-me:#3eb575; --bubble-me-hover:#38a86b; --bubble-me-fg:rgba(0,0,0,.9);
+    --bubble-ai:#2c2c2c; --bubble-ai-hover:#333; --bubble-ai-fg:rgba(255,255,255,.86);
+    --sheet:#111; --cell:#1e1e1e; --raised:#3a3a3a; --switch-off:#3a3a3a;
+    --send-off:#262626;
+    --shadow:0 10px 40px rgba(0,0,0,.6);
+    --stage:#0b0b0c;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:14px/1.5 var(--font);color:var(--fg);background:var(--chat);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[hidden]{display:none!important}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* avatars: rounded squares, WeChat's shape */
+.avatar{--s:36px;width:var(--s);height:var(--s);flex:none;display:grid;place-items:center;border-radius:4px;overflow:hidden;
+  color:#fff;font-size:calc(var(--s) * .46);font-weight:600;user-select:none}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.avatar.me{background:#c4c4c4}
+.avatar.me .ic{width:70%;height:70%;fill:#fff;stroke:none}
+:root[data-theme="dark"] .avatar.me{background:#4a4a4a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .avatar.me{background:#4a4a4a}}
+
+#app{display:flex;height:100vh;height:100dvh;position:relative}
+
+/* the icon rail */
+#rail{width:56px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 0 14px;background:var(--rail)}
+#rail>.avatar{margin-bottom:20px}
+.rail-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:6px;color:var(--rail-icon);transition:color .15s}
+.rail-btn:hover{color:var(--rail-icon-hover)}
+.rail-btn.active{color:var(--brand)}
+.rail-btn .ic{width:22px;height:22px}
+.rail-btn.active .ic{stroke-width:2}
+.rail-spacer{flex:1}
+
+/* the chat list, and the avatars as contacts */
+#list{width:250px;flex:none;display:flex;flex-direction:column;background:var(--list);border-right:1px solid var(--line)}
+.list-head{height:60px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px}
+.search{flex:1;min-width:0;height:28px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:4px;background:var(--search);color:var(--fg-3)}
+.search .ic{width:14px;height:14px}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:12px;color:var(--fg)}
+.search input::placeholder{color:var(--fg-3)}
+.square-btn{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:4px;background:var(--search);color:var(--fg-2)}
+.square-btn:hover{color:var(--fg)}
+.square-btn .ic{width:16px;height:16px}
+.panes{flex:1;overflow-y:auto}
+.row{width:100%;display:flex;align-items:center;gap:10px;padding:12px;text-align:left;transition:background .1s}
+.row:hover{background:var(--list-hover)}
+.row.active{background:var(--list-active)}
+.row .avatar,.tile-ic{--s:40px}
+.row-main{flex:1;min-width:0;display:block}
+.row-top{display:flex;align-items:baseline;gap:8px}
+.row-name{flex:1;min-width:0;display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-time{flex:none;font-size:11px;color:var(--fg-3)}
+.row-sub{display:block;margin-top:2px;font-size:12px;color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .check{display:none;color:var(--brand);width:18px;height:18px}
+.row.active .check{display:block}
+.tile-ic{width:var(--s);height:var(--s);flex:none;display:grid;place-items:center;border-radius:4px;background:var(--c);color:#fff;font-size:17px;font-weight:600}
+.tile-ic .ic{width:22px;height:22px}
+.group-label{padding:14px 12px 6px;font-size:12px;color:var(--fg-2)}
+
+/* the chat */
+#chat{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;background:var(--chat)}
+#chatHead{height:60px;flex:none;display:flex;align-items:center;gap:2px;padding:0 10px 0 18px;border-bottom:1px solid var(--line)}
+.head-face{flex:none;margin-right:10px;border-radius:4px}
+.head-face .avatar{--s:34px}
+.title{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.3;text-align:left}
+.title .name{font-size:16px;font-weight:500}
+#status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--fg-2)}
+#status::before,.chip::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--fg-3)}
+#status[data-s="speaking"]::before,#status[data-s="hearing"]::before,.chip[data-s="speaking"]::before,.chip[data-s="hearing"]::before{background:var(--brand);animation:blink 1s infinite}
+#status[data-s="thinking"]::before,.chip[data-s="thinking"]::before{background:#fa9d3b;animation:blink 1s infinite}
+#status[data-s="listening"]::before,.chip[data-s="listening"]::before{background:var(--brand)}
+#status[data-s="offline"]::before,.chip[data-s="offline"]::before{background:var(--danger)}
+.icon-btn{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:6px;color:var(--fg-2);transition:color .15s,background .15s}
+.icon-btn:hover{background:var(--hover);color:var(--fg)}
+.icon-btn.on{color:var(--brand)}
+
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:20px 24px 24px}
+#log,.panes,.drawer-body{scrollbar-width:thin;scrollbar-color:var(--fg-3) transparent}
+.time-sep{align-self:center;font-size:12px;color:var(--fg-3);margin:2px 0 -4px}
+.note{align-self:center;max-width:80%;padding:3px 10px;border-radius:4px;font-size:12px;color:var(--fg-2);background:var(--hover);text-align:center}
+.msg{display:flex;align-items:flex-start;gap:10px}
+.msg.me{flex-direction:row-reverse}
+.msg.new{animation:pop .2s ease-out}
+.bubble{position:relative;max-width:min(560px,calc(100% - 100px));padding:9px 12px;border-radius:4px;font-size:14px;line-height:1.6;
+  white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bubble-ai);color:var(--bubble-ai-fg);transition:background .1s}
+.bubble::before{content:"";position:absolute;top:13px;left:-4px;width:10px;height:10px;border-radius:1px;background:inherit;transform:rotate(45deg)}
+.msg.me .bubble{background:var(--bubble-me);color:var(--bubble-me-fg)}
+.msg.me .bubble::before{left:auto;right:-4px}
+.msg.ai .bubble:hover{background:var(--bubble-ai-hover)}
+.msg.me .bubble:hover{background:var(--bubble-me-hover)}
+.bubble .via{width:14px;height:14px;margin:0 4px -2px 0;opacity:.45}
+.bubble .narration{font-style:italic;opacity:.62}
+.wave{width:12px;height:18px;align-self:center;color:var(--brand);display:none}
+.wave .ic{width:12px;height:18px;stroke-width:2}
+.msg.speaking .wave{display:block}
+.msg.speaking .wave .a2{animation:arc 1.2s infinite steps(1)}
+.msg.speaking .wave .a3{animation:arc2 1.2s infinite steps(1)}
+.typing .bubble{display:flex;align-items:center;gap:4px;height:41px;padding:0 14px}
+.typing .bubble i,.ph-dots i{width:6px;height:6px;border-radius:50%;background:var(--fg-3);animation:dot 1.2s infinite ease-in-out}
+.typing .bubble i:nth-child(2),.ph-dots i:nth-child(2),.bars i:nth-child(2){animation-delay:.15s}
+.typing .bubble i:nth-child(3),.ph-dots i:nth-child(3),.bars i:nth-child(3){animation-delay:.3s}
+.bars i:nth-child(4){animation-delay:.45s}
+.bars i:nth-child(5){animation-delay:.6s}
+
+/* the composer: a toolbar, a borderless box, Send at the bottom right */
+#composer{flex:none;position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"tools tools" "text text" "hint send";
+  padding:4px 16px 14px;border-top:1px solid var(--line);background:var(--composer)}
+.toolbar{grid-area:tools;display:flex;align-items:center;gap:2px;height:40px;min-width:0}
+.toolbar .icon-btn{width:34px;height:34px}
+.sep{width:1px;height:16px;margin:0 6px;background:var(--line)}
+.mode-pill{height:26px;display:flex;align-items:center;gap:4px;padding:0 10px;border-radius:13px;font-size:12px;color:var(--fg-2);border:1px solid var(--line);transition:color .15s,border-color .15s}
+.mode-pill .ic{width:14px;height:14px}
+.mode-pill:hover{color:var(--fg);border-color:var(--fg-3)}
+.listen-pill{display:none;align-items:center;gap:8px;height:26px;margin-left:auto;padding:0 12px;border-radius:13px;font-size:12px;color:var(--brand);background:rgba(7,193,96,.1);white-space:nowrap}
+#composer.listening .listen-pill{display:flex}
+#text{grid-area:text;height:80px;resize:none;border:0;outline:none;background:none;padding:4px 8px;font:inherit;font-size:14px;line-height:1.6;color:var(--fg)}
+.hint{grid-area:hint;align-self:center;padding-left:8px;font-size:12px;color:var(--fg-3)}
+#send{grid-area:send;height:32px;min-width:96px;padding:0 16px;border-radius:4px;background:var(--brand);color:#fff;font-weight:500;transition:background .15s}
+#send:hover{background:var(--brand-press)}
+#send:disabled{background:var(--send-off);color:var(--fg-3);cursor:default}
+.m-btn,.listen-bar,#plusPanel{display:none}
+.bars{display:inline-flex;align-items:center;gap:2px;height:14px}
+.bars i{width:3px;height:4px;border-radius:2px;background:currentColor;animation:bar 1s ease-in-out infinite}
+#composer.hearing .bars i{animation-name:barLoud;animation-duration:.45s}
+
+#emojiPanel{position:absolute;z-index:10;left:12px;bottom:calc(100% + 6px);width:340px;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:10px;
+  border-radius:8px;background:var(--cell);box-shadow:var(--shadow);border:1px solid var(--line)}
+#emojiPanel button{height:36px;border-radius:6px;font-size:22px;line-height:1}
+#emojiPanel button:hover{background:var(--hover)}
+
+/* the character's avatar, docked like a video call */
+#stagePane{width:clamp(360px,36vw,560px);flex:none;display:flex;background:var(--stage);border-left:1px solid var(--line)}
+.no-stage #stagePane{display:none}
+#stage{position:relative;flex:1;overflow:hidden;color:#fff;color-scheme:dark;
+  background:radial-gradient(120% 80% at 50% 32%,#34363c 0%,#1a1b1e 58%,#0e0f11 100%)}
+#stage>canvas{position:absolute;inset:0}
+#stage.video>canvas{width:100%;height:100%;object-fit:contain}
+#stage>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:60px;isolation:isolate}
+.ph-face{position:relative;border-radius:50%}
+.ph-face .avatar{--s:128px;border-radius:50%;box-shadow:0 12px 50px rgba(255,111,145,.35);transition:box-shadow .3s}
+.ph-face::before,.ph-face::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--brand);opacity:0}
+#stage.speaking .ph-face::before{animation:ring 1.8s infinite ease-out}
+#stage.speaking .ph-face::after{animation:ring 1.8s .9s infinite ease-out}
+#stage.hearing .ph-face .avatar{box-shadow:0 0 0 4px rgba(7,193,96,.85),0 12px 50px rgba(7,193,96,.3)}
+.ph-dots{display:flex;gap:6px;height:6px;visibility:hidden}
+.ph-dots i{background:rgba(255,255,255,.7)}
+#stage.thinking .ph-dots{visibility:visible}
+.ph-label{font-size:12px;color:rgba(255,255,255,.4)}
+.stage-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:14px;background:linear-gradient(rgba(0,0,0,.4),transparent)}
+.grow{flex:1}
+.m-only{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font-size:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);white-space:nowrap}
+.glass-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.glass-btn .ic{width:15px;height:15px}
+.glass-btn:hover{background:rgba(255,255,255,.22)}
+/* over the bottom of a call: their words as they say them, and under them what they do (a narration, not said) */
+#subs{position:absolute;z-index:3;left:16px;right:16px;bottom:112px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#caption{padding:8px 14px;border-radius:8px;text-align:center;font-size:15px;line-height:1.5;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(8px);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#narration{padding:5px 12px;border-radius:8px;text-align:center;font-size:13px;line-height:1.45;font-style:italic;color:rgba(255,255,255,.85);
+  background:rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+#caption:empty,#narration:empty{display:none}
+.call{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:32px;padding:18px 0 22px;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.call button{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.7)}
+.call .round{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);transition:background .15s,color .15s}
+.call .round .ic{width:22px;height:22px}
+.call button:hover .round{background:rgba(255,255,255,.25)}
+.call button.on .round{background:#fff;color:#191919}
+.call .hangup .round{background:var(--danger)}
+.call .stop-btn:disabled{opacity:.3;cursor:default}
+
+/* chat info: WeChat's grouped cells */
+#scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.show{opacity:1;pointer-events:auto}
+#drawer{position:fixed;z-index:31;top:0;right:0;bottom:0;width:360px;max-width:100vw;display:flex;flex-direction:column;background:var(--sheet);
+  box-shadow:var(--shadow);transform:translateX(100%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+#drawer.open{transform:none;visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.drawer-head{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px;font-size:16px;font-weight:500}
+.drawer-body{flex:1;overflow-y:auto;padding-bottom:28px}
+.who{width:100%;display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--cell);text-align:left}
+.who:hover{background:var(--hover)}
+.who .avatar{--s:56px;border-radius:6px}
+.who-names{flex:1;min-width:0;display:flex;flex-direction:column}
+.who .chev{color:var(--fg-3);width:16px;height:16px}
+.who-name{font-size:17px;font-weight:500}
+.group-title{padding:18px 20px 6px;font-size:12px;color:var(--fg-2)}
+.cells{background:var(--cell)}
+.cells.gap{margin-top:20px}
+.cell{position:relative;width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:10px 20px;text-align:left}
+.cell+.cell::before{content:"";position:absolute;top:0;left:20px;right:0;height:1px;background:var(--line)}
+.cell-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.cell-title{font-size:15px}
+.cell-sub{font-size:12px;color:var(--fg-2);line-height:1.4;margin-top:1px}
+.cell select{max-width:52%;appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b2b2b2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") right center/14px no-repeat;
+  padding:4px 18px 4px 0;font:inherit;font-size:14px;color:var(--fg-2);text-align:right;text-overflow:ellipsis;cursor:pointer}
+.cell select option{color:var(--fg);background:var(--cell)}
+.cell.danger{justify-content:center;font-size:15px;color:var(--danger)}
+.cell.danger:hover,.cell:has(select):hover{background:var(--hover)}
+.switch{appearance:none;flex:none;width:48px;height:28px;margin:0;position:relative;border-radius:14px;background:var(--switch-off);cursor:pointer;transition:background .2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch:checked{background:var(--brand)}
+.switch:checked::after{transform:translateX(20px)}
+.seg{flex:none;display:inline-flex;padding:2px;border-radius:7px;background:var(--switch-off)}
+.seg button{height:28px;padding:0 10px;border-radius:5px;font-size:13px;color:var(--fg-2);transition:background .15s,color .15s}
+.seg button.sel{background:var(--raised);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+/* the confirm dialog and the toast */
+#confirm{width:min(320px,calc(100vw - 48px));padding:0;border:0;border-radius:12px;background:var(--cell);color:var(--fg);text-align:center;overflow:hidden}
+#confirm::backdrop{background:rgba(0,0,0,.4)}
+#confirm p{margin:0;padding:32px 24px 28px;font-size:16px;line-height:1.5}
+#confirm .btns{display:flex;border-top:1px solid var(--line)}
+#confirm .btns button{flex:1;height:54px;font-size:16px;font-weight:500}
+#confirm .btns button+button{border-left:1px solid var(--line)}
+#confirm .btns button:hover{background:var(--hover)}
+#confirm .danger{color:var(--danger)}
+#toast{position:fixed;z-index:50;left:50%;bottom:110px;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:8px;font-size:13px;text-align:center;color:#fff;
+  background:rgba(17,17,17,.84);opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* narrower: the list becomes a flyout from the rail */
+@media (max-width:1100px){
+  #list{display:none}
+  #app.list-open #list{display:flex;position:absolute;z-index:15;top:0;bottom:0;left:56px;box-shadow:var(--shadow)}
+}
+
+/* phone: WeChat's mobile layout; the avatar floats like a minimized video call */
+@media (max-width:760px){
+  #rail,#list{display:none}
+  .m-only{display:grid}
+  .head-face{display:none}
+  /* the chats and contacts, full screen over the chat; the rail beside them for the tabs */
+  #app.list-open #rail{display:flex;position:fixed;z-index:26;top:0;bottom:0;left:0}
+  #app.list-open #list{display:flex;position:fixed;z-index:25;top:0;bottom:0;left:56px;right:0;width:auto}
+  #chatHead{height:52px;padding:0 6px;background:var(--sheet)}
+  #stageBtn{order:-1}
+  .title{align-items:center;text-align:center}
+  .title .name{font-size:16px}
+  #log{gap:14px;padding:14px 12px 18px;background:var(--sheet)}
+  .msg .avatar{--s:40px}
+  .bubble{max-width:calc(100% - 104px);font-size:15px;padding:9px 12px}
+  .bubble::before{top:15px}
+  .toolbar,.hint{display:none}
+  #composer{grid-template-columns:auto 1fr auto auto;grid-template-areas:"mic text emoji plus";align-items:end;gap:8px;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--m-bar)}
+  .m-btn{display:grid;place-items:center;width:34px;height:34px;margin-bottom:3px;color:var(--fg)}
+  .m-btn .ic{width:28px;height:28px;stroke-width:1.5}
+  #mMic{grid-area:mic;border-radius:50%;border:1.5px solid var(--fg)}
+  #mMic .ic{width:18px;height:18px;stroke-width:1.8}
+  #mEmoji{grid-area:emoji}
+  #plusBtn{grid-area:plus}
+  #text{height:40px;max-height:120px;padding:8px 10px;border-radius:4px;background:var(--cell);font-size:16px}
+  #send{grid-area:plus;height:34px;min-width:0;margin-bottom:3px;padding:0 12px}
+  #send:disabled{display:none}
+  #send:not(:disabled)~#plusBtn{display:none}
+  #composer.listening #text{display:none}
+  #composer.listening .listen-bar{grid-area:text;height:40px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;
+    background:var(--cell);font-weight:500;color:var(--brand);cursor:pointer}
+  #emojiPanel{left:8px;right:8px;width:auto}
+  #chat.plus #plusPanel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;padding:20px 14px calc(20px + env(safe-area-inset-bottom));
+    background:var(--m-bar);border-top:1px solid var(--line)}
+  #chat.plus #composer{padding-bottom:8px}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--fg-2)}
+  .tile .sq{width:60px;height:60px;display:grid;place-items:center;border-radius:14px;background:var(--cell);color:var(--fg)}
+  .tile .ic{width:26px;height:26px;stroke-width:1.5}
+  .tile.on .sq{color:var(--brand)}
+  #stagePane{position:fixed;z-index:20;top:62px;right:10px;width:108px;height:156px;border:0;border-radius:10px;overflow:hidden;
+    box-shadow:0 8px 28px rgba(0,0,0,.35);cursor:pointer;transition:width .25s ease,height .25s ease}
+  #stagePane.big{width:calc(100vw - 20px);height:min(50vh,480px);cursor:default}
+  #stagePane:not(.big) :is(.stage-top,.call,#subs,.ph-label,.ph-dots,.ph-name,.card-info){display:none}
+  #stagePane:not(.big) .ph{padding:0}
+  #stagePane:not(.big) .ph-face .avatar{--s:64px}
+  #stagePane:not(.big) .ph-face::before,#stagePane:not(.big) .ph-face::after{inset:-5px}
+  #subs{bottom:104px}
+  #drawer{width:100vw}
+  #toast{bottom:90px}
+}
+
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes ring{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.4);opacity:0}}
+@keyframes bar{0%,100%{height:4px}50%{height:9px}}
+@keyframes barLoud{0%,100%{height:5px}50%{height:14px}}
+@keyframes arc{0%{opacity:0}33%,100%{opacity:1}}
+@keyframes arc2{0%,33%{opacity:0}66%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* the language switch on the rail */
+.lang-label{font-size:13px;font-weight:600;letter-spacing:.02em}
+
+/* the character's profile, over the chat */
+#chat.profile-open :is(#log,#composer,#plusPanel){display:none!important}
+#profile{flex:1;overflow-y:auto;background:var(--sheet);scrollbar-width:thin;scrollbar-color:var(--fg-3) transparent}
+.profile-head{height:44px;display:flex;align-items:center;padding:0 8px}
+.profile-body{max-width:640px;margin:0 auto;padding-bottom:32px}
+.profile-top{display:flex;align-items:center;gap:18px;padding:8px 24px 24px}
+.profile-top .avatar{--s:88px;border-radius:8px}
+.profile-names{min-width:0;display:flex;flex-direction:column;gap:2px}
+.profile-name{font-size:22px;font-weight:600;line-height:1.3}
+.profile-other{font-size:14px;color:var(--fg-2)}
+.profile-status{margin-top:4px;font-size:13px;color:var(--fg-2);font-style:italic}
+.cell-value{flex:1;min-width:0;text-align:right;color:var(--fg-2)}
+.profile-intro{margin:0;padding:14px 20px;font-size:14px;line-height:1.75}
+.profile-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;padding:12px 20px;min-height:48px;align-items:center}
+.profile-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;cursor:pointer}
+.profile-photos img.current{outline:2px solid #07c160;outline-offset:2px}
+.profile-photos .empty{grid-column:1/-1;font-size:13px;color:var(--fg-3)}
+.profile-actions{display:flex;gap:10px;padding:24px 20px 0}
+.action{flex:1;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;background:var(--cell);font-size:15px;color:#576b95}
+.action:hover{background:var(--hover)}
+:root[data-theme="dark"] .action{color:#7d90a9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .action{color:#7d90a9}}
+
+/* the character's pane: their picture while you text */
+.card{position:absolute;inset:0;display:none}
+#stage.mode-text .card{display:block}
+#stage.mode-text :is(.ph,.call,.stage-top,#subs){display:none}
+.card-photo{position:absolute;inset:0;display:grid;place-items:center}
+.card-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.card-photo .initial{font-size:120px;font-weight:600;color:rgba(255,255,255,.9)}
+.card-info{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:72px 24px 26px;text-align:center;
+  background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.card-name{font-size:22px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.card-status{font-size:13px;color:rgba(255,255,255,.75);font-style:italic}
+.card-btns{display:flex;gap:28px;margin-top:14px}
+.round-btn{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);transition:background .15s}
+.round-btn:hover{background:var(--brand)}
+.round-btn .ic{width:22px;height:22px}
+
+/* a voice call: their photo blurred behind, their face in the middle */
+.ph-bg{position:absolute;z-index:-1;inset:-40px;background-size:cover;background-position:50% 25%;filter:blur(28px) brightness(.45);opacity:0}
+#stage.mode-voice .ph-bg{opacity:1}
+.ph-face .avatar{border-radius:50%}
+.ph-name{font-size:20px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+#stage.mode-voice .stop-btn:disabled{display:none}

@@ -1,32 +1,28 @@
 # open-interactive-avatar
 
-A self-hosted interactive avatar: characters you text, voice-call and video-call, in English or Chinese. The video call animates one photo into a talking face (SoulX-FlashHead, on a GPU you rent from Modal) that speaks with a voice cloned from a short clip (Qwen3-TTS, Chatterbox) or a local Kokoro voice; the chat runs on a local model through Ollama or on any OpenAI-compatible API, and speech recognition runs locally (Whisper). The only cost is GPU time: about $3.95 an hour for the H100 video container while a call is up (it shuts down a minute after the page closes), and nothing per minute or per seat.
+Self-hosted characters you text, voice-call and video-call, in English or Chinese: a talking face from one photo, a voice cloned from a short clip, and nothing to pay but GPU time.
 
-The measurements below were made on a laptop with an 8 GB GPU (RTX 5060): the bridge, the local chat model and Whisper run there, and the cloned voices and the video run on Modal.
+<table>
+<tr>
+<td width="50%" valign="top"><b>A Mandarin tutor</b>: corrects you by saying your sentence back the right way<br><video src="https://github.com/user-attachments/assets/ffb1b07f-a4ff-405d-9176-969d31f1cdd9" controls></video></td>
+<td width="50%" valign="top"><b>A mock interviewer</b>: one question at a time, follow-ups, and feedback when you ask<br><video src="https://github.com/user-attachments/assets/7ed13eb1-4884-45bd-9eb2-53cf27e094c2" controls></video></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>A fantasy innkeeper</b>: a game NPC who trades rumours and never leaves the game<br><video src="https://github.com/user-attachments/assets/fe3220d3-d8e7-4339-932f-a04c800e1605" controls></video></td>
+<td width="50%" valign="top"><b>A hotel front desk</b>: answers from the hotel's facts and says it is an AI when asked<br><video src="https://github.com/user-attachments/assets/bf0b0787-a2e6-45c2-b2ac-56baea2be347" controls></video></td>
+</tr>
+</table>
 
-## Demos
-Four characters come with it, in `personas.example.json`. Each video is a recorded video call with sound, 1–2 minutes long. Your side of the conversation is typed by a script, and nothing is cut: the pauses are the typing and the time to the first word of each reply.
-
-**A Mandarin tutor:** a speaking partner for learners of Chinese, who corrects you by saying your sentence back the right way.
-
-https://github.com/user-attachments/assets/ffb1b07f-a4ff-405d-9176-969d31f1cdd9
-
-**A mock interviewer:** a hiring manager who asks one question at a time, follows up on vague answers, and gives feedback when you ask for it.
-
-https://github.com/user-attachments/assets/7ed13eb1-4884-45bd-9eb2-53cf27e094c2
-
-**A fantasy innkeeper:** a game NPC who rents rooms, serves stew and trades rumours about the road, and never steps out of the game.
-
-https://github.com/user-attachments/assets/fe3220d3-d8e7-4339-932f-a04c800e1605
-
-**A hotel front desk:** answers questions about rooms, breakfast, check-out and the airport shuttle from the hotel's facts only, and says it is an AI when asked.
-
-https://github.com/user-attachments/assets/bf0b0787-a2e6-45c2-b2ac-56baea2be347
-
-They aren't real people. Their faces are AI-generated (Z-Image-Turbo, Apache 2.0), and their voices were designed from text descriptions (Qwen3-TTS's VoiceDesign model). The conversations are scripted in `demos/*.txt`, the videos are also in `demos/*.mp4`, and `tools/record_demo.py` records them (see Using it).
+Recorded calls with sound (unmute to hear them): the user's side is typed by a script, and nothing is cut. The characters aren't real people: their faces are AI-generated (Z-Image-Turbo) and their voices designed from text (Qwen3-TTS).
 
 ## How it works
 ![How it works: the page in your browser talks to the bridge on your computer, which runs the chat, listening and local voices, and rents a GPU on Modal for the cloned voice and the talking face](docs/how-it-works.svg)
+
+The video call animates one photo into a talking face (SoulX-FlashHead, on a GPU you rent from Modal) that speaks with a voice cloned from a short clip (Qwen3-TTS, Chatterbox) or a local Kokoro voice; the chat runs on a local model through Ollama or on any OpenAI-compatible API, and speech recognition runs locally (Whisper). The only cost is GPU time: about $3.95 an hour for the H100 video container while a call is up (it shuts down a minute after the page closes), and nothing per minute or per seat.
+
+The measurements below were made on a laptop with an 8 GB GPU (RTX 5060): the bridge, the local chat model and Whisper run there, and the cloned voices and the video run on Modal.
+
+The demo conversations are scripted in `demos/*.txt`, the videos are also in `demos/*.mp4`, and `tools/record_demo.py` records them (see Using it).
 
 ## Use cases
 - **Language speaking practice:** talk out loud with a patient partner who corrects you in passing.

@@ -10,7 +10,8 @@ pick up, each line is typed once they have finished speaking, and it stops a mom
 It records the page's own tab (getDisplayMedia with preferCurrentTab, accepted by Edge's
 --auto-accept-this-tab-capture), so the sound and picture come from one clock and stay in sync. It needs the
 Playwright package (pip install playwright) but no browser download: it drives the Edge or Chrome you have
-(--browser chrome). ffmpeg turns the recording into an MP4 (H.264 and AAC).
+(--browser chrome). ffmpeg turns the recording into an MP4 (H.264 and AAC) of nearly the
+recording's quality: cut and compress it from there for the README (it prints when each line is typed).
 
 The video call runs the deployed Modal app, which is billed while it is up: the page's container is shut down a
 minute after the page closes, as in the app.
@@ -154,13 +155,14 @@ def record(args, pid: str, lang: str, lines: list[str], out: Path) -> None:
             time.sleep(args.settle)
         page.evaluate("() => document.getElementById('text').focus()")
         kinds = page.evaluate(START)
+        t0 = time.time()
         print(f"recording ({', '.join(kinds)})", flush=True)
         time.sleep(1.5)
         for line in lines:
             if line.startswith("pause "):
                 time.sleep(float(line.split()[1]))
                 continue
-            print(f"> {line}", flush=True)
+            print(f"[{time.time() - t0:5.1f} s] > {line}", flush=True)
             page.click("#text")
             page.keyboard.type(line, delay=TYPE_DELAY_MS)
             time.sleep(0.4)
@@ -174,7 +176,7 @@ def record(args, pid: str, lang: str, lines: list[str], out: Path) -> None:
 
     webm = out.with_suffix(".webm")
     webm.write_bytes(data)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(webm), "-c:v", "libx264", "-preset", "slow", "-crf", "26",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(webm), "-c:v", "libx264", "-preset", "slow", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
                     str(out)], check=True)
     webm.unlink()

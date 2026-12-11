@@ -1,7 +1,7 @@
 # persona: seer
-# lang: en
+# lang: zh
 # A traveller asks the seer of Ravenmoor about the stolen necklace, and solves it from her visions.
-Madame Yue, the Countess's necklace vanished at the ball last night. Can your cards tell me who took it?
-Glass? So the necklace she wore at the ball was already a fake?
-Then who held the real one before the ball? And where would they hide it?
-It was Mr. Crane, the jeweller! He swapped it when he appraised it, and the real one is in his violin case.
+月夫人，伯爵夫人的项链昨晚在舞会上不见了。您的牌能告诉我是谁拿走的吗？
+玻璃？所以她在舞会上戴的那条项链，早就是假的了？
+那舞会之前，是谁拿着真的那条？他会把它藏在哪儿？
+是珠宝商克兰先生！他鉴定项链的时候调了包，真项链就藏在他的小提琴盒里。

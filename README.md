@@ -9,15 +9,15 @@ Self-hosted characters you text, voice-call and video-call, in English or Chines
 </tr>
 <tr>
 <td width="50%" valign="top"><b>A fantasy innkeeper</b>: a game NPC who trades rumours and never leaves the game<br><video src="https://github.com/user-attachments/assets/70627bb8-3b4b-4fe4-9ca2-767be6ad01ca" controls></video></td>
-<td width="50%" valign="top"><b>A personal assistant</b>: knows your day, your tasks and your messages, and drafts the replies<br><video src="https://github.com/user-attachments/assets/c1a3b6ff-e192-447a-bc17-4b3d0e9a110a" controls></video></td>
+<td width="50%" valign="top"><b>A personal assistant</b>: knows your day, your tasks and your messages, and drafts the replies<br><video src="https://github.com/user-attachments/assets/56435aa2-0447-4f86-b444-0cefabf4556b" controls></video></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>A philosophy professor</b>: argues the other side of whatever you believe<br><video src="https://github.com/user-attachments/assets/f97a4635-9a84-484f-a374-35ec47e2198b" controls></video></td>
-<td width="50%" valign="top"><b>A seer, in Chinese</b>: a mystery you solve from her visions, one clue at a time<br><video src="https://github.com/user-attachments/assets/035a247f-c11a-4b74-85ed-97c1c1dda6ee" controls></video></td>
+<td width="50%" valign="top"><b>A philosophy professor</b>: argues the other side of whatever you believe<br><video src="https://github.com/user-attachments/assets/84b05aa9-d176-459e-b9ba-239b8ee2b442" controls></video></td>
+<td width="50%" valign="top"><b>A seer, in Chinese</b>: a mystery you solve from her visions, one clue at a time<br><video src="https://github.com/user-attachments/assets/b83d7c24-148d-44d2-9bca-00b50ff515a9" controls></video></td>
 </tr>
 </table>
 
-Recorded calls with sound (unmute to hear them): the user's side is typed by a script. Nothing is cut but two waits: the professor's first 6 seconds, while his video settled, and 14 seconds before the seer's last reply. The characters aren't real people: their faces are AI-generated (Z-Image-Turbo) and their voices designed from text (Qwen3-TTS).
+Recorded calls with sound (unmute to hear them): the user's side is typed by a script. Nothing is cut but the professor's first 11 seconds, while his video settled. The characters aren't real people: their faces are AI-generated (Z-Image-Turbo) and their voices designed from text (Qwen3-TTS).
 
 ## How it works
 ![How it works: the page in your browser talks to the bridge on your computer, which runs the chat, listening and local voices, and rents a GPU on Modal for the cloned voice and the talking face](docs/how-it-works.svg)

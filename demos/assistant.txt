@@ -1,0 +1,7 @@
+# persona: assistant
+# lang: en
+# The user checks in with their personal assistant in the morning.
+Morning Claire! What does my day look like?
+Sam wants to move lunch to one. Does that still work with the dentist?
+Great, tell him yes. And can you draft a quick reply to Alex about the report?
+Perfect. Oh, and what should I get Mum for her birthday?

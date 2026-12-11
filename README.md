@@ -9,7 +9,11 @@ Self-hosted characters you text, voice-call and video-call, in English or Chines
 </tr>
 <tr>
 <td width="50%" valign="top"><b>A fantasy innkeeper</b>: a game NPC who trades rumours and never leaves the game<br><video src="https://github.com/user-attachments/assets/fe3220d3-d8e7-4339-932f-a04c800e1605" controls></video></td>
-<td width="50%" valign="top"><b>A hotel front desk</b>: answers from the hotel's facts and says it is an AI when asked<br><video src="https://github.com/user-attachments/assets/bf0b0787-a2e6-45c2-b2ac-56baea2be347" controls></video></td>
+<td width="50%" valign="top"><b>A personal assistant</b>: knows your day, your tasks and your messages, and drafts the replies<br><video src="https://github.com/user-attachments/assets/36062128-fdc1-451d-8d62-ba4ad442dcc9" controls></video></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>A philosophy professor</b>: argues the other side of whatever you believe<br><video src="https://github.com/user-attachments/assets/79c088ce-66fc-4d1c-8900-80884967b61c" controls></video></td>
+<td width="50%" valign="top"><b>A seer</b>: a mystery you solve from her visions, one clue at a time<br><video src="https://github.com/user-attachments/assets/be0180f3-8d39-4308-ba9d-653ffdb1cf36" controls></video></td>
 </tr>
 </table>
 
@@ -27,8 +31,9 @@ The demo conversations are scripted in `demos/*.txt`, the videos are also in `de
 ## Use cases
 - **Language speaking practice:** talk out loud with a patient partner who corrects you in passing.
 - **Interview and roleplay training:** rehearse an interview, a sales call or a difficult conversation, then ask for feedback.
-- **Game and interactive-fiction NPCs:** a character with its own world, knowledge and voice that players talk to.
-- **Front desks and kiosks:** a face and a voice that answer visitors' questions from facts you give it.
+- **Debate and thinking practice:** argue a position against someone who takes the other side, fairly.
+- **Game NPCs and roleplay:** a character with its own world, knowledge and voice that players talk to, or a mystery they solve by talking.
+- **A personal assistant with a face:** one that knows your schedule, tasks and messages from what you give it.
 
 ## Run
 ```
@@ -348,7 +353,7 @@ Your characters and everything about them live in your private folder, never in 
 ## Responsible use
 - **Consent:** only clone the voice, or animate the photo, of someone who has agreed to it. A voice clip and one photo are enough to make a convincing likeness.
 - **The demo assets are synthetic:** the demo characters' faces are AI-generated and their voices designed from text descriptions; they aren't anyone's likeness or voice.
-- **Say it's an AI:** a character that talks to the public (a front desk, a kiosk) should say it is an AI when asked. The hotel front desk demo does; its prompt tells it to. The bridge doesn't add this for you, so put it in the character's prompt.
+- **Say it's an AI:** a character that talks to people who may not know (a front desk, a kiosk, an assistant) should say it is an AI when asked. The demo characters outside a game do; their prompts tell them to. The bridge doesn't add this for you, so put it in the character's prompt.
 - **Labelling:** laws on AI-generated content, such as China's rules on labelling AI-generated synthetic content and similar rules elsewhere, may require you to label video or audio from this that you publish.
 
 ## Licenses and credits

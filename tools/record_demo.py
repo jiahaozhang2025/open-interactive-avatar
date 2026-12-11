@@ -14,6 +14,9 @@ Playwright package (pip install playwright) but no browser download: it drives t
 
 The video call runs the deployed Modal app, which is billed while it is up: the page's container is shut down a
 minute after the page closes, as in the app.
+
+A locked screen can't be recorded, so it starts only on an unlocked one and keeps the display on (Windows) until it
+is done: otherwise the display turns off during the --settle wait and the session locks.
 """
 from __future__ import annotations
 
@@ -87,6 +90,24 @@ def wait_done(page) -> None:
         time.sleep(0.2)
 
 
+def keep_display_on(on: bool) -> None:
+    """On Windows, keep the display on while recording: when it turns off the session locks, and a locked screen
+    can't be recorded (the browser doesn't start, or getDisplayMedia fails with 'Could not start video source')."""
+    if sys.platform == "win32":
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED, ES_DISPLAY_REQUIRED = 0x80000000, 0x1, 0x2
+        ctypes.windll.kernel32.SetThreadExecutionState(
+            ES_CONTINUOUS | (ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED if on else 0))
+
+
+def screen_locked() -> bool:
+    """Windows shows LogonUI while the session is locked."""
+    if sys.platform != "win32":
+        return False
+    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq LogonUI.exe", "/NH"], capture_output=True, text=True).stdout
+    return "LogonUI.exe" in out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("script", type=Path)
@@ -103,7 +124,16 @@ def main():
     out = args.out or args.script.with_suffix(".mp4")
     out.parent.mkdir(parents=True, exist_ok=True)
     pid, lang = meta["persona"], meta.get("lang", "en")
+    if screen_locked():
+        sys.exit("the screen is locked: unlock it first (a locked screen can't be recorded)")
+    keep_display_on(True)
+    try:
+        record(args, pid, lang, lines, out)
+    finally:
+        keep_display_on(False)
 
+
+def record(args, pid: str, lang: str, lines: list[str], out: Path) -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(channel=args.browser, headless=False, ignore_default_args=["--enable-automation"], args=[
             "--auto-accept-this-tab-capture", "--autoplay-policy=no-user-gesture-required",

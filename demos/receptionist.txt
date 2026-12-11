@@ -1,7 +1,0 @@
-# persona: receptionist
-# lang: en
-# A guest asks the hotel's virtual front desk about a stay.
-Hi, do you have a sea-view room for this Friday and Saturday night?
-Great. What time is breakfast, and could I check out a bit later on Sunday?
-And how do I get to the hotel from the airport?
-Sorry, am I talking to a real person?

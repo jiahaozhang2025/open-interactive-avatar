@@ -1,0 +1,7 @@
+# persona: philosopher
+# lang: en
+# The user argues that free will is an illusion; the professor takes the other side.
+Professor, I think free will is an illusion. Everything we do is caused by our brains.
+But if my choices are just brain chemistry, how can anyone really deserve blame?
+So maybe blame is just useful, not deserved?
+Fair enough. So which side do you actually believe?

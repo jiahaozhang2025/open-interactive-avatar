@@ -185,19 +185,34 @@ def grab(hwnd: int, crop: str = "") -> np.ndarray:
     return np.frombuffer(raw, np.uint8).reshape(h, w, 3).astype(int)
 
 
-def page_crop(page, hwnd: int, size: tuple[int, int]) -> str:
-    """gfxcapture's crop options that leave the page alone, found by two marks in its corners."""
-    page.evaluate(MARKS, True)
-    time.sleep(0.5)
-    a = grab(hwnd)
-    page.evaluate(MARKS, False)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    tl = np.argwhere((r > 200) & (g < 60) & (b > 200))
-    br = np.argwhere((r < 60) & (g < 60) & (b > 200))
-    if not len(tl) or not len(br):
-        sys.exit("couldn't find the page in the window's picture (is the window on screen?)")
-    top, left = tl.min(0)
-    bottom, right = br.max(0) + 1
+def page_crop(page, hwnd: int, size: tuple[int, int], debug: Path, refit) -> str:
+    """gfxcapture's crop options that leave the page alone, found by two marks in its corners. A minimized window
+    has no picture: it is restored first (one behind other windows is fine). A page that isn't its size (the sharing
+    bar came after the window was fitted) has the window fitted again (refit)."""
+    for attempt in range(4):
+        if ctypes.windll.user32.IsIconic(hwnd):
+            ctypes.windll.user32.ShowWindow(hwnd, 9)        # SW_RESTORE
+            time.sleep(1.0)
+        page.evaluate(MARKS, True)
+        time.sleep(0.5 + attempt)
+        a = grab(hwnd)
+        page.evaluate(MARKS, False)
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        tl = np.argwhere((r > 200) & (g < 60) & (b > 200))
+        br = np.argwhere((r < 60) & (g < 60) & (b > 200))
+        if not len(tl) or not len(br):
+            continue
+        top, left = tl.min(0)
+        bottom, right = br.max(0) + 1
+        if abs(right - left - size[0]) <= 20 and abs(bottom - top - size[1]) <= 20:   # the sharing frame covers ~7
+            break
+        print(f"  (the page is {right - left}x{bottom - top} on screen, not {size[0]}x{size[1]}: fitting again)",
+              flush=True)
+        refit()
+    else:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
+                        f"{a.shape[1]}x{a.shape[0]}", "-i", "-", str(debug)], input=a.astype(np.uint8).tobytes())
+        sys.exit(f"couldn't find the page at its size in the window's picture (minimized? see {debug})")
     if (right - left, bottom - top) != size:
         print(f"  (the page is {right - left}x{bottom - top} on screen, not {size[0]}x{size[1]})", flush=True)
     w, h = left + (right - left) // 2 * 2, top + (bottom - top) // 2 * 2       # even, for H.264
@@ -343,7 +358,8 @@ def record(args, pid: str, lang: str, lines: list[str], out: Path) -> None:
             time.sleep(1.0)
             fit_window(context, page, VIEW)
             hwnd = window_handle(page)
-            crop = page_crop(page, hwnd, (round(VIEW["width"] * args.scale), round(VIEW["height"] * args.scale)))
+            crop = page_crop(page, hwnd, (round(VIEW["width"] * args.scale), round(VIEW["height"] * args.scale)),
+                             out.with_suffix(".window.png"), lambda: fit_window(context, page, VIEW))
             recorder = WindowRecorder(hwnd, crop, screen)
         t0 = time.time()
         print(f"recording ({', '.join(kinds)})", flush=True)

@@ -2,22 +2,54 @@
 
 Self-hosted characters you text, voice-call and video-call, in English or Chinese: a talking face from one photo, a voice cloned from a short clip, and nothing to pay but GPU time.
 
+<br>
+
+## Demos
+
+Half a minute from each of six recorded calls, with sound (unmute to hear them). The user's side is typed by a script. The characters aren't real people: their faces are AI-generated (Z-Image-Turbo) and their voices designed from text (Qwen3-TTS).
+
+<br>
+
 <table>
 <tr>
-<td width="50%" valign="top"><b>A Mandarin tutor</b>: corrects you by saying your sentence back the right way<br><video src="https://github.com/user-attachments/assets/01ed9d69-9b05-4d0a-9096-3486653ffbca" controls></video></td>
-<td width="50%" valign="top"><b>A mock interviewer</b>: one question at a time, follow-ups, and feedback when you ask<br><video src="https://github.com/user-attachments/assets/f29c54c4-0f1a-4c15-85a7-b5881614b61f" controls></video></td>
+<td width="50%" valign="top">
+<p><b>A Mandarin tutor</b><br>Corrects you by saying your sentence back the right way.</p>
+<video src="https://github.com/user-attachments/assets/3f61f977-2758-4786-acbf-c06b14b6d054" controls></video>
+<br><br>
+</td>
+<td width="50%" valign="top">
+<p><b>A mock interviewer</b><br>One question at a time, follow-ups, and feedback when you ask.</p>
+<video src="https://github.com/user-attachments/assets/323bd113-f5bd-4b87-be87-9d0f8bd2c907" controls></video>
+<br><br>
+</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>A fantasy innkeeper</b>: a game NPC who trades rumours and never leaves the game<br><video src="https://github.com/user-attachments/assets/70627bb8-3b4b-4fe4-9ca2-767be6ad01ca" controls></video></td>
-<td width="50%" valign="top"><b>A personal assistant</b>: knows your day, your tasks and your messages, and drafts the replies<br><video src="https://github.com/user-attachments/assets/56435aa2-0447-4f86-b444-0cefabf4556b" controls></video></td>
+<td width="50%" valign="top">
+<p><b>A fantasy innkeeper</b><br>A game NPC who trades rumours and never leaves the game.</p>
+<video src="https://github.com/user-attachments/assets/7ff25166-7e4d-4c8f-bd70-0a2d5e149497" controls></video>
+<br><br>
+</td>
+<td width="50%" valign="top">
+<p><b>A personal assistant</b><br>Knows your day, your tasks and your messages, and drafts the replies.</p>
+<video src="https://github.com/user-attachments/assets/faae9c5c-e3cf-4f7f-9410-e54785765139" controls></video>
+<br><br>
+</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>A philosophy professor</b>: argues the other side of whatever you believe<br><video src="https://github.com/user-attachments/assets/84b05aa9-d176-459e-b9ba-239b8ee2b442" controls></video></td>
-<td width="50%" valign="top"><b>A seer, in Chinese</b>: a mystery you solve from her visions, one clue at a time<br><video src="https://github.com/user-attachments/assets/b83d7c24-148d-44d2-9bca-00b50ff515a9" controls></video></td>
+<td width="50%" valign="top">
+<p><b>A philosophy professor</b><br>Argues the other side of whatever you believe.</p>
+<video src="https://github.com/user-attachments/assets/7b533e46-9288-4ae4-bd3f-b7b04bae7ccc" controls></video>
+<br><br>
+</td>
+<td width="50%" valign="top">
+<p><b>A seer, in Chinese</b><br>A mystery you solve from her visions, one clue at a time.</p>
+<video src="https://github.com/user-attachments/assets/7c962bba-24ce-4add-a6df-33331abe664d" controls></video>
+<br><br>
+</td>
 </tr>
 </table>
 
-Recorded calls with sound (unmute to hear them): the user's side is typed by a script. Nothing is cut but the professor's first 11 seconds, while his video settled. The characters aren't real people: their faces are AI-generated (Z-Image-Turbo) and their voices designed from text (Qwen3-TTS).
+<br>
 
 ## How it works
 ![How it works: the page in your browser talks to the bridge on your computer, which runs the chat, listening and local voices, and rents a GPU on Modal for the cloned voice and the talking face](docs/how-it-works.svg)

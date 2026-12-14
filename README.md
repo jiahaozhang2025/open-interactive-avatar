@@ -1,8 +1,14 @@
-# open-interactive-avatar
+<div align="center">
 
-Talk to a character in English or Mandarin, by text, voice, or video. In a video call, the character listens, blinks through the pause, and speaks back in its own voice. Create your own character from a persona, a portrait, and a short voice sample.
+  <h1>open-interactive-avatar</h1>
 
-The browser plays one continuous stream. The system turns the reply into speech and places each spoken segment on the same timeline as the moving face.
+  <p><strong>Self-hosted AI characters for text, voice, and live video calls</strong></p>
+
+  <p><a href="#demo-calls">Watch the demos</a> · <a href="#how-a-video-call-works">How it works</a> · <a href="#run-locally">Run locally</a></p>
+
+</div>
+
+Give a character a persona, a portrait, and a short voice sample. Then open a browser to talk with it in English or Mandarin.
 
 ## Demo calls
 
@@ -13,41 +19,37 @@ Unmute a clip to hear about half a minute of conversation. The user’s turns ar
 <td width="50%" valign="top">
 <p><b>A Mandarin tutor</b><br>Corrects you by saying your sentence back the right way.</p>
 <video src="https://github.com/user-attachments/assets/3f61f977-2758-4786-acbf-c06b14b6d054" controls></video>
-<br><br>
 </td>
 <td width="50%" valign="top">
 <p><b>A mock interviewer</b><br>One question at a time, follow-ups, and feedback when you ask.</p>
 <video src="https://github.com/user-attachments/assets/323bd113-f5bd-4b87-be87-9d0f8bd2c907" controls></video>
-<br><br>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <p><b>A fantasy innkeeper</b><br>A game NPC who trades rumours and never leaves the game.</p>
 <video src="https://github.com/user-attachments/assets/7ff25166-7e4d-4c8f-bd70-0a2d5e149497" controls></video>
-<br><br>
 </td>
 <td width="50%" valign="top">
 <p><b>A personal assistant</b><br>Knows your day, your tasks and your messages, and drafts the replies.</p>
 <video src="https://github.com/user-attachments/assets/faae9c5c-e3cf-4f7f-9410-e54785765139" controls></video>
-<br><br>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <p><b>A philosophy professor</b><br>Argues the other side of whatever you believe.</p>
 <video src="https://github.com/user-attachments/assets/7b533e46-9288-4ae4-bd3f-b7b04bae7ccc" controls></video>
-<br><br>
 </td>
 <td width="50%" valign="top">
 <p><b>A seer, in Chinese</b><br>A mystery you solve from her visions, one clue at a time.</p>
 <video src="https://github.com/user-attachments/assets/7c962bba-24ce-4add-a6df-33331abe664d" controls></video>
-<br><br>
 </td>
 </tr>
 </table>
 
 ## How a video call works
+
+The face keeps moving while the character listens. When it answers, the system places each spoken segment on the same timeline as the video.
 
 ![Component diagram showing how browser input, local chat and speech routing, voice workers, and FlashHead exchange text, audio, and video. Below it, six frames from the seer call align with the recorded waveform.](docs/how-it-works.svg)
 

@@ -31,7 +31,7 @@ Unmute a clip to hear about half a minute of conversation. The user’s turns ar
 <video src="https://github.com/user-attachments/assets/7ff25166-7e4d-4c8f-bd70-0a2d5e149497" controls></video>
 </td>
 <td width="50%" valign="top">
-<p><b>A personal assistant</b><br>Knows your day, your tasks and your messages, and drafts the replies.</p>
+<p><b>A personal assistant</b><br>Talks you through the schedule, tasks and messages in her prompt, and drafts the replies.</p>
 <video src="https://github.com/user-attachments/assets/faae9c5c-e3cf-4f7f-9410-e54785765139" controls></video>
 </td>
 </tr>
@@ -51,7 +51,7 @@ Unmute a clip to hear about half a minute of conversation. The user’s turns ar
 
 The face keeps moving while the character listens. When it answers, the system places each spoken segment on the same timeline as the video.
 
-![Component diagram showing how browser input, local chat and speech routing, voice workers, and FlashHead exchange text, audio, and video. Below it, six frames from the seer call align with the recorded waveform.](docs/how-it-works.svg)
+![Six frames from the seer call aligned with its recorded waveform: speech starts on the video frame FlashHead reports. Below it, a component diagram showing how browser input, local chat and speech routing, voice workers, and FlashHead exchange text, audio, and video.](docs/how-it-works.svg)
 
 **Keeping the lips and voice in sync.** FlashHead renders through silence. When speech arrives, the video service inserts it into the audio timeline and returns the frame where it starts. The browser schedules the corresponding audio on its Web Audio clock. If the next frame is late, the picture and voice wait together.
 

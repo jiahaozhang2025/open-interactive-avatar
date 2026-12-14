@@ -1,14 +1,12 @@
 # open-interactive-avatar
 
-Self-hosted characters you text, voice-call and video-call, in English or Chinese: a talking face from one photo, a voice cloned from a short clip, and nothing to pay but GPU time.
+Talk to a character in English or Mandarin, by text, voice, or video. In a video call, the character listens, blinks through the pause, and speaks back in its own voice. Create your own character from a persona, a portrait, and a short voice sample.
 
-<br>
+The browser plays one continuous stream. The system turns the reply into speech and places each spoken segment on the same timeline as the moving face.
 
-## Demos
+## Demo calls
 
-Half a minute from each of six recorded calls, with sound (unmute to hear them). The user's side is typed by a script. The characters aren't real people: their faces are AI-generated (Z-Image-Turbo) and their voices designed from text (Qwen3-TTS).
-
-<br>
+Unmute a clip to hear about half a minute of conversation. The user’s turns are scripted. All six characters use synthetic portraits and voices.
 
 <table>
 <tr>
@@ -49,58 +47,60 @@ Half a minute from each of six recorded calls, with sound (unmute to hear them).
 </tr>
 </table>
 
-<br>
+## How a video call works
 
-## How it works
-![How it works: the page in your browser talks to the bridge on your computer, which runs the chat, listening and local voices, and rents a GPU on Modal for the cloned voice and the talking face](docs/how-it-works.svg)
+![Component diagram showing how browser input, local chat and speech routing, voice workers, and FlashHead exchange text, audio, and video. Below it, six frames from the seer call align with the recorded waveform.](docs/how-it-works.svg)
 
-The video call animates one photo into a talking face (SoulX-FlashHead, on a GPU you rent from Modal) that speaks with a voice cloned from a short clip (Qwen3-TTS, Chatterbox) or a local Kokoro voice; the chat runs on a local model through Ollama or on any OpenAI-compatible API, and speech recognition runs locally (Whisper). The only cost is GPU time: about $3.95 an hour for the H100 video container while a call is up (it shuts down a minute after the page closes), and nothing per minute or per seat.
+**Keeping the lips and voice in sync.** FlashHead renders through silence. When speech arrives, the video service inserts it into the audio timeline and returns the frame where it starts. The browser schedules the corresponding audio on its Web Audio clock. If the next frame is late, the picture and voice wait together.
 
-## Use cases
-- **Language speaking practice:** talk out loud with a patient partner who corrects you in passing.
-- **Interview and roleplay training:** rehearse an interview, a sales call or a difficult conversation, then ask for feedback.
-- **Debate and thinking practice:** argue a position against someone who takes the other side, fairly.
-- **Game NPCs and roleplay:** a character with its own world, knowledge and voice that players talk to, or a mystery they solve by talking.
-- **A personal assistant with a face:** one that knows your schedule, tasks and messages from what you give it.
+**Speaking while synthesis continues.** The bridge splits a reply into short segments. On the English video-call path, Chatterbox generates each segment in pieces, using the reply’s delivery cue to shape the voice. Incoming pieces are crossfaded at the joins, so FlashHead can animate the first words while the voice worker is still making the rest.
 
-## Run
-```
-copy config.example.json config.json
-pip install -r requirements.txt
+**Sharing the video GPU.** Wan’s VAE preserves facial detail through long pauses. When Chatterbox is busy on the same H100, the balanced preset temporarily switches to the lighter TAEHV decoder. In a 36-second test with three spoken lines, cumulative video stalls fell from **6.2 seconds with Wan throughout to 0.5 seconds with adaptive decoding**. [Measurements and implementation notes](docs/guide.md#video-call-flashhead-modal-gpu)
+
+## Run locally
+
+Install Python and [Ollama](https://ollama.com/) to try text chat with the six included characters. Run these commands from the repository root with Ollama running.
+
+```bash
+cp config.example.json config.json
+python -m pip install -r requirements.txt
 ollama pull qwen3.5:4b
 python -m uvicorn backend.server:app --host 127.0.0.1 --port 8001
 ```
-(`cp` instead of `copy` on macOS or Linux.) Then open http://127.0.0.1:8001/app/. `run.cmd` does the same on Windows. `run-all.cmd` also starts Ollama if it isn't running, then opens the browser.
 
-It runs with only Ollama; the cloned voices and the video are Modal apps you deploy yourself. What each part needs: [Setup](docs/guide.md#setup).
+Open [the local app](http://127.0.0.1:8001/app/). On Windows, use `Copy-Item config.example.json config.json` in PowerShell or `copy config.example.json config.json` in Command Prompt. After installing the dependencies and pulling the model, you can use [run-all.cmd](run-all.cmd) to start Ollama and the bridge and open the app.
 
-Without anything of your own, the app has the six demo characters above.
+For local voice calls, add the [Kokoro model files](docs/guide.md#setup). Speech recognition can use CUDA or fall back to a smaller CPU model.
 
-## More
-The [guide](docs/guide.md) has the rest:
-- [Setup](docs/guide.md#setup): what the chat model, the voices, speech recognition and the video need
-- [Your private folder](docs/guide.md#your-private-folder): where your own characters, photos, voices and keys go, out of git
-- [Using it](docs/guide.md#using-it): the page: chats, voice and video calls, the hands-free mic, recording a demo
-- [Characters](docs/guide.md#characters-personasjson): how a character is written
-- [Voices](docs/guide.md#voices): cloning and designing voices, and how the models compared
-- [Layout](docs/guide.md#layout): where the code is
-- [Bridge API](docs/guide.md#bridge-api): the bridge's routes
-- [Config](docs/guide.md#config-configjson): every setting
-- [Latency, Send to first voice](docs/guide.md#latency-send-to-first-voice): measurements
-- [Video call: FlashHead (Modal GPU)](docs/guide.md#video-call-flashhead-modal-gpu): the talking face, its voice and chat model on the GPU, cost and latency
-- [Keeping it private](docs/guide.md#keeping-it-private): the privacy check and the pre-commit hook
+## Deployment and costs
+
+| Mode | What runs where |
+| --- | --- |
+| **Text chat** | The browser, FastAPI bridge, and Ollama run on your machine. You can configure an OpenAI-compatible endpoint instead. |
+| **Local voice calls** | Silero VAD, faster-whisper, and Kokoro run on your machine. |
+| **Video and cloned voices** | Deploy FlashHead Pro to your Modal account for video. Chatterbox can share its GPU, as can an optional vLLM chat model on the H100 presets. Qwen3-TTS cloning uses a separate Modal worker. |
+
+Modal bills for each deployed container while it is up, including idle time. An external chat API may add provider charges. The [video deployment guide](docs/guide.md#video-call-flashhead-modal-gpu) covers GPU presets, cold starts, and example costs. The [voice guide](docs/guide.md#voices) covers the separate cloning worker.
+
+## Documentation
+
+- [Set up models and services](docs/guide.md#setup)
+- [Create characters](docs/guide.md#characters-personasjson) and [store your assets and keys](docs/guide.md#your-private-folder)
+- [Use the app and record a demo](docs/guide.md#using-it)
+- [Explore the code layout](docs/guide.md#layout), [bridge API](docs/guide.md#bridge-api), and [configuration](docs/guide.md#config-configjson)
+- [Keep personal data out of Git](docs/guide.md#keeping-it-private)
 
 ## Responsible use
-- **Consent:** only clone the voice, or animate the photo, of someone who has agreed to it. A voice clip and one photo are enough to make a convincing likeness.
-- **The demo assets are synthetic:** the demo characters' faces are AI-generated and their voices designed from text descriptions; they aren't anyone's likeness or voice.
-- **Say it's an AI:** a character that talks to people who may not know (a front desk, a kiosk, an assistant) should say it is an AI when asked. The demo characters outside a game do; their prompts tell them to. The bridge doesn't add this for you, so put it in the character's prompt.
-- **Labelling:** laws on AI-generated content, such as China's rules on labelling AI-generated synthetic content and similar rules elsewhere, may require you to label video or audio from this that you publish.
+
+- Get consent before cloning someone’s voice or animating their likeness. The included demos use synthetic faces and voices.
+- Tell people when they are interacting with an AI character. Add that disclosure to your character’s prompt where appropriate.
+- Follow applicable labeling rules when publishing generated audio or video.
 
 ## Licenses and credits
-open-interactive-avatar is licensed under the Apache License 2.0 (see `LICENSE`).
+open-interactive-avatar is licensed under the Apache License 2.0 (see [LICENSE](LICENSE)).
 
 The models it runs are downloaded from their own repositories and keep their own licenses:
-- **SoulX-FlashHead** (Soul AI Lab), the talking face: see its repository, https://github.com/Soul-AILab/SoulX-FlashHead. It also uses facebook/wav2vec2-base-960h, Wan's VAE and TAEHV (madebyollin/taehv): see their model cards and repositories.
+- **SoulX-FlashHead** (Soul AI Lab), the talking face: see the [SoulX-FlashHead repository](https://github.com/Soul-AILab/SoulX-FlashHead). It also uses facebook/wav2vec2-base-960h, Wan's VAE and TAEHV (madebyollin/taehv): see their model cards and repositories.
 - **Qwen3-TTS** (Alibaba's Qwen), the cloned voices and VoiceDesign: Apache 2.0.
 - **Chatterbox Multilingual** (Resemble AI), the video call's voice: MIT. Its streaming decoder comes from Chatterbox Turbo: see its model card.
 - **Kokoro** (hexgrad), the local voice: Apache 2.0.
@@ -110,4 +110,4 @@ The models it runs are downloaded from their own repositories and keep their own
 - **Z-Image-Turbo**, the demo characters' faces: Apache 2.0.
 - **VoxCPM2** (OpenBMB) and **CosyVoice 3**, the optional clone engines: Apache 2.0.
 
-The sentence splitter in `backend/text_split.py` is adapted from dsh-voice-ai-girlfriend (https://github.com/beiyege-01/dsh-voice-ai-girlfriend, Apache 2.0).
+The sentence splitter in [backend/text_split.py](backend/text_split.py) is adapted from [dsh-voice-ai-girlfriend](https://github.com/beiyege-01/dsh-voice-ai-girlfriend) (Apache 2.0).
